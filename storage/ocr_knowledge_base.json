@@ -1,0 +1,315 @@
+{
+  "dvt": {
+    "Bộ": {
+      "freq": 23,
+      "aliases": [
+        "Bo",
+        "Bô",
+        "Bọ",
+        "nó"
+      ]
+    },
+    "Chiếc": {
+      "freq": 22,
+      "aliases": [
+        "Chiec",
+        "Chiêc",
+        "Chiếc."
+      ]
+    },
+    "Cái": {
+      "freq": 11,
+      "aliases": [
+        "Cai",
+        "Cài",
+        "Cải",
+        "Cái."
+      ]
+    },
+    "Gói": {
+      "freq": 21,
+      "aliases": [
+        "Goi",
+        "Gỏi",
+        "Go"
+      ]
+    },
+    "Hộp": {
+      "freq": 12,
+      "aliases": [
+        "Hop",
+        "Hôp",
+        "Hộp."
+      ]
+    },
+    "Thùng": {
+      "freq": 15,
+      "aliases": [
+        "Thung",
+        "Thùnq",
+        "Thùng."
+      ]
+    },
+    "Kg": {
+      "freq": 10,
+      "aliases": [
+        "kg",
+        "KG",
+        "Kq"
+      ]
+    },
+    "Gram": {
+      "freq": 5,
+      "aliases": [
+        "gram",
+        "Gr",
+        "gr"
+      ]
+    },
+    "Lít": {
+      "freq": 8,
+      "aliases": [
+        "Lit",
+        "Lìt"
+      ]
+    },
+    "Mét": {
+      "freq": 6,
+      "aliases": [
+        "Met",
+        "Mết"
+      ]
+    },
+    "Cuộn": {
+      "freq": 8,
+      "aliases": [
+        "Cuon",
+        "Cuôn"
+      ]
+    },
+    "Ram": {
+      "freq": 6,
+      "aliases": [
+        "ram",
+        "RAM"
+      ]
+    },
+    "Tập": {
+      "freq": 6,
+      "aliases": [
+        "Tap",
+        "Tâp"
+      ]
+    },
+    "Quyển": {
+      "freq": 6,
+      "aliases": [
+        "Quyen",
+        "Quyên"
+      ]
+    },
+    "Chai": {
+      "freq": 8,
+      "aliases": [
+        "chai",
+        "Chải"
+      ]
+    },
+    "Lọ": {
+      "freq": 5,
+      "aliases": [
+        "Lo",
+        "Lọ."
+      ]
+    },
+    "Bình": {
+      "freq": 6,
+      "aliases": [
+        "Binh",
+        "Bình."
+      ]
+    },
+    "Túi": {
+      "freq": 6,
+      "aliases": [
+        "Tui",
+        "Tủi"
+      ]
+    },
+    "Lon": {
+      "freq": 6,
+      "aliases": [
+        "lon",
+        "Lơn"
+      ]
+    },
+    "Vỉ": {
+      "freq": 5,
+      "aliases": [
+        "Vi",
+        "Vì"
+      ]
+    },
+    "Tấm": {
+      "freq": 5,
+      "aliases": [
+        "Tam",
+        "Tâm"
+      ]
+    },
+    "Thanh": {
+      "freq": 5,
+      "aliases": [
+        "thanh"
+      ]
+    },
+    "Cây": {
+      "freq": 6,
+      "aliases": [
+        "Cay",
+        "Cây."
+      ]
+    },
+    "Sợi": {
+      "freq": 5,
+      "aliases": [
+        "Soi",
+        "Sơi"
+      ]
+    },
+    "Đôi": {
+      "freq": 5,
+      "aliases": [
+        "Doi",
+        "Đoi"
+      ]
+    },
+    "Cặp": {
+      "freq": 5,
+      "aliases": [
+        "Cap",
+        "Căp"
+      ]
+    },
+    "Suất": {
+      "freq": 5,
+      "aliases": [
+        "Suat",
+        "Suât"
+      ]
+    },
+    "Lần": {
+      "freq": 5,
+      "aliases": [
+        "Lan",
+        "Lân"
+      ]
+    },
+    "Tháng": {
+      "freq": 10,
+      "aliases": [
+        "Thang",
+        "Tháng."
+      ]
+    },
+    "Năm": {
+      "freq": 6,
+      "aliases": [
+        "Nam",
+        "Năm."
+      ]
+    },
+    "Giờ": {
+      "freq": 5,
+      "aliases": [
+        "Gio",
+        "Giơ"
+      ]
+    },
+    "Ngày": {
+      "freq": 5,
+      "aliases": [
+        "Ngay",
+        "Ngảy"
+      ]
+    },
+    "Bản": {
+      "freq": 5,
+      "aliases": [
+        "Ban",
+        "Bản."
+      ]
+    },
+    "License": {
+      "freq": 5,
+      "aliases": [
+        "license",
+        "Licese"
+      ]
+    },
+    "User": {
+      "freq": 5,
+      "aliases": [
+        "user",
+        "Users"
+      ]
+    }
+  },
+  "ten_hang_hoa": {
+    "Phần mềm quản lý tài liệu doanh nghiệp": {
+      "freq": 9,
+      "aliases": [
+        "Pha an mem ^ > ly VIALIEU tai lié quan doanh nghiệp"
+      ]
+    },
+    "Máy quét tài liệu tốc độ cao Canon DR-C240": {
+      "freq": 8,
+      "aliases": []
+    },
+    "Dịch vụ cài đặt và đào tạo vận hành hệ thống": {
+      "freq": 8,
+      "aliases": [
+        "Dịch CHVỤ vụ cài Cái đặt dạt và võ đào dáO t ẠO vận hành hệ thông"
+      ]
+    },
+    "May chủ lưu trữ dữ liệu Dell PowerEdge R550": {
+      "freq": 1,
+      "aliases": [
+        "May chủ lưu trữ dữ liệu Dell Bộ 9 PowerEdge R550"
+      ]
+    },
+    "Màn hình văn phòng Dell UltraSharp U242411 24 inch": {
+      "freq": 1,
+      "aliases": [
+        "Màn hình văn phòng Dell UltraSharp Chiếc U24241124 inch"
+      ]
+    },
+    "Bộ lưu điện Online Santak C3K-LCD 3000VA": {
+      "freq": 1,
+      "aliases": [
+        "Bộ lưu điện Online Santak C3K-LCD Cái a 2 AnQVA"
+      ]
+    },
+    "Gói dịch vụ triển khai hạ tầng mạng nội bộ và bảo trì 12 tháng": {
+      "freq": 1,
+      "aliases": []
+    },
+    "Giấy in văn phòng khổ A4 Double A định lượng 80gsm (500 tờ/ram)": {
+      "freq": 2,
+      "aliases": []
+    },
+    "Hộp mực máy in laser đen trắng HP 85A chính hãng": {
+      "freq": 2,
+      "aliases": [
+        "Hộp mực máy in laser den trăng LP BSA chính hãng",
+        "Hộp mực máy in laser den trăng LP 85A chính hãng"
+      ]
+    },
+    "Máy hủy tài liệu văn phòng Silicon PS-812C công suất lớn": {
+      "freq": 1,
+      "aliases": [
+        "Máy hủy tài liệu văn phòng Silicon PS-812C công suất lớn suat GTGT: 8%"
+      ]
+    }
+  }
+}

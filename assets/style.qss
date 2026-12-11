@@ -1,0 +1,502 @@
+/* ============================================================================
+   assets/style.qss - Enterprise Desktop Stylesheet (DocDigitizer)
+   Thiết kế theo phong cách giao diện doanh nghiệp chuẩn mực (MISA / SAP / Fluent)
+   Tuyệt đối không sử dụng ký tự Emoji Unicode trong toàn bộ hệ thống
+   ============================================================================ */
+
+/* 1. Thiết lập toàn cục (Global Settings) */
+* {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10pt;
+    color: #0F172A;
+}
+
+QMainWindow, QDialog, QWidget#centralWidget {
+    background-color: #F1F5F9;
+}
+
+/* 2. Thanh Sidebar điều hướng dọc (pnlSidebar) đặt bên tay phải */
+QFrame#pnlSidebar {
+    background-color: #0F172A;
+    border-left: 1px solid #1E293B;
+    min-width: 230px;
+    max-width: 230px;
+}
+
+QLabel#lblAppLogo {
+    color: #F8FAFC;
+    font-size: 13pt;
+    font-weight: bold;
+    padding: 16px 12px;
+    border-bottom: 1px solid #1E293B;
+}
+
+/* Các nút điều hướng trên Sidebar */
+QPushButton.nav-btn {
+    background-color: transparent;
+    color: #94A3B8;
+    border: none;
+    border-radius: 6px;
+    text-align: left;
+    padding: 10px 16px;
+    font-size: 10pt;
+    font-weight: 500;
+    margin: 2px 8px;
+}
+
+QPushButton.nav-btn:hover {
+    background-color: #1E293B;
+    color: #F8FAFC;
+}
+
+QPushButton.nav-btn:checked, QPushButton.nav-btn.active {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+/* Thanh User ở đáy Sidebar */
+QPushButton#btnUserBar {
+    background-color: #1E293B;
+    color: #F8FAFC;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 8px 12px 14px 12px;
+    text-align: left;
+    font-size: 10pt;
+    font-weight: 600;
+}
+
+QPushButton#btnUserBar:hover {
+    background-color: #334155;
+    border-color: #475569;
+    color: #FFFFFF;
+}
+
+QPushButton#btnUserBar:pressed {
+    background-color: #0F172A;
+}
+
+/* Khung popup dropdown người dùng hướng lên trên */
+QFrame#popupUserMenu {
+    background-color: #0F172A;
+    border: 1px solid #334155;
+    border-radius: 6px;
+}
+
+QFrame#popupUserMenu QPushButton {
+    background-color: transparent;
+    color: #CBD5E1;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 9.5pt;
+    font-weight: 500;
+    min-height: 24px;
+}
+
+QFrame#popupUserMenu QPushButton:hover {
+    background-color: #1E293B;
+    color: #FFFFFF;
+}
+
+QFrame#popupUserMenu QPushButton#btnLogout {
+    color: #F87171;
+}
+
+QFrame#popupUserMenu QPushButton#btnLogout:hover {
+    background-color: #7F1D1D;
+    color: #FFFFFF;
+}
+
+/* 3. Vùng làm việc chính & Card container */
+QFrame.card-panel {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 14px;
+}
+
+QGroupBox {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    margin-top: 12px;
+    padding-top: 16px;
+    font-weight: bold;
+    color: #1E293B;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0 8px;
+    left: 12px;
+    background-color: #FFFFFF;
+}
+
+/* 4. Điều khiển nhập liệu (Inputs & Controls) */
+QLineEdit, QDateEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 6px 10px;
+    min-height: 22px;
+    color: #0F172A;
+    selection-background-color: #2563EB;
+    selection-color: #FFFFFF;
+}
+
+QLineEdit:focus, QDateEdit:focus, QComboBox:focus {
+    border: 1px solid #2563EB;
+    background-color: #F8FAFC;
+}
+
+QLineEdit:read-only, QDateEdit:disabled, QComboBox:disabled {
+    background-color: #F1F5F9;
+    color: #475569;
+    border-color: #E2E8F0;
+}
+
+QLineEdit#txtVatAmount:read-only, QLineEdit#txtTotalAmount:read-only {
+    background-color: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    color: #334155;
+}
+
+QLineEdit#txtTotalAmount:read-only {
+    color: #1D4ED8;
+    font-weight: bold;
+}
+
+QComboBox {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-weight: 500;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 24px;
+    border-left: 1px solid #CBD5E1;
+    background-color: #F8FAFC;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    selection-background-color: #2563EB;
+    selection-color: #FFFFFF;
+    padding: 4px;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    min-height: 26px;
+    padding: 4px 8px;
+    color: #0F172A;
+    background-color: #FFFFFF;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #F1F5F9;
+    color: #1D4ED8;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+
+/* Lịch ngày chọn (QCalendarWidget) hiển thị nền sáng rõ ràng */
+QCalendarWidget QWidget {
+    background-color: #FFFFFF;
+    color: #0F172A;
+}
+
+QCalendarWidget QWidget#qt_calendar_navigationbar {
+    background-color: #0F172A;
+    color: #FFFFFF;
+    min-height: 32px;
+}
+
+QCalendarWidget QToolButton {
+    background-color: #1E293B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-weight: 600;
+}
+
+QCalendarWidget QToolButton:hover {
+    background-color: #2563EB;
+}
+
+QCalendarWidget QMenu {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+}
+
+QCalendarWidget QSpinBox {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+    border-radius: 3px;
+}
+
+QCalendarWidget QTableView {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    selection-background-color: #2563EB;
+    selection-color: #FFFFFF;
+    gridline-color: #E2E8F0;
+}
+
+QCalendarWidget QTableView:enabled {
+    color: #0F172A;
+}
+
+QCalendarWidget QAbstractItemView:enabled {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    selection-background-color: #2563EB;
+    selection-color: #FFFFFF;
+}
+
+QCheckBox {
+    spacing: 6px;
+    color: #334155;
+}
+
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #CBD5E1;
+    border-radius: 3px;
+    background-color: #FFFFFF;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #2563EB;
+    border-color: #2563EB;
+}
+
+/* 5. Nút bấm (PushButtons) */
+QPushButton {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 6px 14px;
+    min-height: 22px;
+    font-weight: 500;
+    color: #1E293B;
+}
+
+QPushButton:hover {
+    background-color: #F8FAFC;
+    border-color: #94A3B8;
+}
+
+QPushButton:pressed {
+    background-color: #E2E8F0;
+}
+
+/* Nút chính (Primary) */
+QPushButton.btn-primary, QPushButton#btnLogin, QPushButton#btnSaveInvoice, QPushButton#btnRunOCR, QPushButton#btnRunReport, QPushButton#btnAddUser {
+    background-color: #2563EB;
+    border: 1px solid #1D4ED8;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+QPushButton.btn-primary:hover, QPushButton#btnLogin:hover, QPushButton#btnSaveInvoice:hover, QPushButton#btnRunOCR:hover, QPushButton#btnRunReport:hover, QPushButton#btnAddUser:hover {
+    background-color: #1D4ED8;
+}
+
+QPushButton.btn-primary:pressed, QPushButton#btnLogin:pressed, QPushButton#btnSaveInvoice:pressed {
+    background-color: #1E40AF;
+}
+
+/* Nút hành động Excel / Thành công */
+QPushButton#btnExportExcel {
+    background-color: #059669;
+    border: 1px solid #047857;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+QPushButton#btnExportExcel:hover {
+    background-color: #047857;
+}
+
+/* Nút Xóa / Nguy hiểm (Danger) */
+QPushButton.btn-danger, QPushButton#btnDeleteInvoice, QPushButton#btnDeleteUser, QPushButton#btnDeleteItemRow {
+    background-color: #FFFFFF;
+    border: 1px solid #EF4444;
+    color: #DC2626;
+    font-weight: 500;
+}
+
+QPushButton.btn-danger:hover, QPushButton#btnDeleteInvoice:hover, QPushButton#btnDeleteUser:hover, QPushButton#btnDeleteItemRow:hover {
+    background-color: #FEF2F2;
+    border-color: #DC2626;
+}
+
+/* Nút điều khiển Zoom và Xoay tài liệu */
+QPushButton#btnZoomIn, QPushButton#btnZoomOut {
+    padding: 0px;
+    font-size: 13pt;
+    font-weight: bold;
+    color: #1E293B;
+    background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    min-width: 34px;
+    max-width: 34px;
+    min-height: 30px;
+    max-height: 30px;
+}
+
+QPushButton#btnZoomIn:hover, QPushButton#btnZoomOut:hover {
+    background-color: #E2E8F0;
+    border-color: #94A3B8;
+    color: #0F172A;
+}
+
+QPushButton#btnRotate {
+    padding: 2px 10px;
+    font-size: 9pt;
+    font-weight: 500;
+    color: #1E293B;
+    background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    min-height: 30px;
+    max-height: 30px;
+}
+
+QPushButton#btnRotate:hover {
+    background-color: #E2E8F0;
+    border-color: #94A3B8;
+    color: #0F172A;
+}
+
+/* Trạng thái tiền xử lý ảnh */
+QPushButton#btnPreprocess:disabled {
+    background-color: #E2E8F0;
+    color: #64748B;
+    border: 1px solid #CBD5E1;
+}
+
+/* 6. Bảng dữ liệu (QTableWidget) chuẩn kế toán */
+QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    gridline-color: #E2E8F0;
+    selection-background-color: #DBEAFE;
+    selection-color: #1E3A8A;
+}
+
+QHeaderView::section {
+    background-color: #E2E8F0;
+    color: #1E293B;
+    font-weight: bold;
+    padding: 6px 8px;
+    border: none;
+    border-right: 1px solid #CBD5E1;
+    border-bottom: 1px solid #94A3B8;
+    min-height: 28px;
+}
+
+QTableWidget::item {
+    padding: 4px 8px;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+/* 7. Thanh phân chia (QSplitter) */
+QSplitter::handle {
+    background-color: #CBD5E1;
+    width: 4px;
+    margin: 0 2px;
+}
+
+QSplitter::handle:hover {
+    background-color: #2563EB;
+}
+
+/* 8. Thanh tiến độ (QProgressBar) */
+QProgressBar {
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    background-color: #E2E8F0;
+    text-align: center;
+    color: #0F172A;
+    font-size: 9pt;
+    font-weight: 600;
+    min-height: 18px;
+}
+
+QProgressBar::chunk {
+    background-color: #2563EB;
+    border-radius: 3px;
+}
+
+/* 9. Thanh trạng thái (QStatusBar) */
+QStatusBar {
+    background-color: #FFFFFF;
+    border-top: 1px solid #CBD5E1;
+    color: #475569;
+    padding: 2px 8px;
+}
+
+QStatusBar::item {
+    border: none;
+}
+
+/* 10. Nhãn thông báo & Tiêu đề */
+QLabel.section-title {
+    font-size: 14pt;
+    font-weight: bold;
+    color: #0F172A;
+    margin-bottom: 8px;
+}
+
+QLabel#lblErrorMessage {
+    color: #DC2626;
+    font-size: 9pt;
+    font-weight: 500;
+}
+
+/* Thẻ chỉ số KPI trên FrmBaoCaoThongKe */
+QFrame.kpi-card {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 12px 16px;
+}
+
+QLabel.kpi-title {
+    font-size: 9pt;
+    color: #64748B;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+QLabel.kpi-value {
+    font-size: 16pt;
+    font-weight: bold;
+    color: #1D4ED8;
+    margin-top: 4px;
+}
