@@ -1,6 +1,7 @@
 """
 core_ocr/data_extractor.py - Tầng bóc tách dữ liệu thông minh (Kiến trúc mở rộng Rule-Set)
-Kết hợp Kho luật Biểu thức chính quy (ExtractionRuleSet) và Phân tích bố cục hình học Bounding Box.
+Kết hợp Kho luật Biểu thức chính quy (ExtractionRuleSet), Phân tích bố cục hình học Bounding Box
+và Kho từ điển hành vi tự mở rộng (AdaptiveOCRDictionary).
 """
 import re
 from datetime import datetime, date
@@ -156,9 +157,10 @@ class DataExtractor:
     @classmethod
     def extract_header_fields(cls, raw_text: str) -> Dict[str, Any]:
         """
-        Bóc tách thông tin định danh và tổng quát hóa đơn từ raw_text dựa trên ExtractionRuleSet.
+        Bóc tách thông tin định danh và tổng quát hóa đơn từ raw_text dựa trên ExtractionRuleSet,
+        đồng thời chuẩn hóa qua Từ điển hành vi tự mở rộng.
         """
-        result = {
+        result: Dict[str, Any] = {
             "seller_tax_code": "",
             "seller_name": "",
             "seller_address": "",
@@ -238,7 +240,6 @@ class DataExtractor:
             for i, line in enumerate(lines[:10]):
                 if any(w in line.upper() for w in ["CÔNG TY", "TNHH", "CỔ PHẦN", "DOANH NGHIỆP"]):
                     seller_name = line
-                    # Nếu dòng tiếp theo toàn chữ in hoa và không chứa từ khóa nhãn thì gộp vào tên công ty
                     if i + 1 < len(lines) and lines[i + 1].isupper() and ":" not in lines[i + 1]:
                         seller_name += " " + lines[i + 1]
                     break
@@ -300,6 +301,48 @@ class DataExtractor:
         if tot_str:
             result["total_amount"] = cls._clean_number(tot_str)
 
+        # 9. Lưu vết giá trị OCR thô ban đầu trước khi chuẩn hóa tự học
+        result["_raw_headers"] = {
+            "seller_name": result["seller_name"],
+            "seller_address": result["seller_address"],
+            "buyer_name": result["buyer_name"],
+            "invoice_symbol": result["invoice_symbol"],
+        }
+
+        # 10. Chuẩn hóa các cột Header bằng Từ điển hành vi & Hồ sơ MST
+        ocr_dict = AdaptiveOCRDictionary.get_instance()
+
+        if result["invoice_symbol"]:
+            result["invoice_symbol"] = ocr_dict.normalize_and_match(
+                result["invoice_symbol"], category="invoice_symbol", score_cutoff=80
+            )
+
+        seller_profile = ocr_dict.lookup_by_tax_code(result["seller_tax_code"])
+        if seller_profile:
+            if seller_profile.get("name"):
+                result["seller_name"] = seller_profile["name"]
+            if seller_profile.get("address"):
+                result["seller_address"] = seller_profile["address"]
+            if result["vat_rate"] == 0 and seller_profile.get("default_vat_rate"):
+                result["vat_rate"] = Decimal(str(seller_profile["default_vat_rate"]))
+        else:
+            if result["seller_name"]:
+                result["seller_name"] = ocr_dict.normalize_and_match(
+                    result["seller_name"], category="seller_name", score_cutoff=84
+                )
+            if result["seller_address"]:
+                result["seller_address"] = ocr_dict.normalize_and_match(
+                    result["seller_address"], category="seller_address", score_cutoff=84
+                )
+
+        buyer_profile = ocr_dict.lookup_by_tax_code(result["buyer_tax_code"])
+        if buyer_profile and buyer_profile.get("name"):
+            result["buyer_name"] = buyer_profile["name"]
+        elif result["buyer_name"]:
+            result["buyer_name"] = ocr_dict.normalize_and_match(
+                result["buyer_name"], category="buyer_name", score_cutoff=84
+            )
+
         # Cân đối tự động theo BR04 nếu một trong các trường tiền bị thiếu
         if result["total_amount"] == 0 and result["sub_total"] > 0:
             if result["vat_amount"] == 0 and result["vat_rate"] > 0:
@@ -316,7 +359,6 @@ class DataExtractor:
         if not words:
             return []
 
-        # Tự động tính ngưỡng dung sai theo chiều cao chữ trung bình (ảnh 300 DPI chữ cao ~35-45px)
         if y_tolerance is None:
             heights = sorted(w["h"] for w in words if w["h"] > 8)
             median_h = heights[len(heights) // 2] if heights else 25
@@ -357,7 +399,6 @@ class DataExtractor:
                 if low_tok in unit_map:
                     found_unit = unit_map[low_tok]
                     continue
-                # Thử đối sánh mờ với từ điển hành vi ĐVT (ngưỡng 75%)
                 matched_dvt = ocr_dict.normalize_and_match(clean_tok, category="dvt", score_cutoff=75)
                 if matched_dvt in ocr_dict.data.get("dvt", {}):
                     found_unit = matched_dvt
@@ -372,22 +413,22 @@ class DataExtractor:
         line_counter = 1
 
         for raw_line in text_lines:
-            # Làm sạch ký tự kẻ bảng '|', '[', ']'
             row_text = re.sub(r"[|\[\]]+", " ", raw_line).strip()
             row_text = re.sub(r"\s+", " ", row_text)
             if not row_text:
                 continue
 
-            # Bỏ qua nếu vô tình dính phần chữ còn lại của tiêu đề cột ('lượng', 'tiền')
             if row_text.lower() in {"lượng", "tiền", "số lượng", "thành tiền", "đơn giá"}:
                 continue
 
-            # Tìm tất cả các cụm số trên dòng
+            # Bỏ qua hàng đánh số thứ tự cột (ví dụ: "1 2 3 4 5 6 = 4 x 5")
+            if re.search(r"\b\d+\s*[x*×]\s*\d+\b", row_text.lower()):
+                continue
+
             number_matches = list(
                 re.finditer(r"\b([0-9]{1,3}(?:[.,][0-9]{3})+(?:[.,]\d{1,3})?|[0-9]+(?:[.,]\d{1,3})?)\b", row_text)
             )
 
-            # Trường hợp A: Dòng chứa đầy đủ bộ số liệu của mặt hàng (>= 2 số: Số lượng, Đơn giá, Thành tiền)
             if len(number_matches) >= 2:
                 num_vals = [m.group(1) for m in number_matches]
 
@@ -439,7 +480,6 @@ class DataExtractor:
                     )
                     line_counter += 1
 
-            # Trường hợp B: Dòng chỉ có chữ (tên mặt hàng dài bị ngắt xuống dòng kế tiếp) -> Nối vào mặt hàng liền trước
             elif len(number_matches) == 0 and items:
                 extra_tokens = row_text.split()
                 unit, name_tokens = cls._extract_unit_from_tokens(extra_tokens)
@@ -461,7 +501,7 @@ class DataExtractor:
         """
         Bóc tách danh sách hàng hóa/dịch vụ bằng thuật toán Neo Tọa Độ Hình Học (Spatial Anchor):
         1. Bỏ qua toàn bộ phần thông tin Bên bán & Bên mua phía trên hóa đơn.
-        2. Khóa chính xác dòng tiêu đề bảng và phân tách ranh giới hoành độ X cho từng cột:
+        2. Khóa chính xác dòng tiêu đề bảng và dòng đánh số cột phụ (nếu có), phân tách ranh giới hoành độ X cho từng cột:
            STT | Tên hàng hóa | ĐVT | Số lượng | Đơn giá | Thành tiền.
         3. Dùng các cụm số tiền bên phải làm tâm neo Y, gom chữ từng cột theo tọa độ X và chuẩn hóa qua Từ điển hành vi.
         """
@@ -514,12 +554,20 @@ class DataExtractor:
         if header_row_idx == -1:
             return []
 
-        # Gộp thêm dòng liền kề ngay bên dưới nếu tiêu đề cột bị ngắt 2 dòng (như "Số / lượng", "Thành / tiền")
+        # Gộp thêm dòng tiêu đề phụ (chữ ngắt dòng HOẶC dòng đánh số cột: 1 | 2 | 3 | 4 | 5 | 6 = 4 x 5)
         header_words = list(all_rows[header_row_idx])
-        if header_row_idx + 1 < len(all_rows):
-            next_tokens = {re.sub(r"[^\wÀ-ỹ]", "", w["text"]).lower() for w in all_rows[header_row_idx + 1]}
-            if next_tokens & {"lượng", "tiền", "tính", "vụ"}:
-                header_words.extend(all_rows[header_row_idx + 1])
+        for offset in (1, 2):
+            if header_row_idx + offset < len(all_rows):
+                cand_row = all_rows[header_row_idx + offset]
+                next_tokens = {re.sub(r"[^\wÀ-ỹ]", "", w["text"]).lower() for w in cand_row}
+                row_str = " ".join(w["text"].lower() for w in cand_row)
+                is_text_subhdr = bool(next_tokens & {"lượng", "tiền", "tính", "vụ"})
+                is_col_num_row = (
+                    {"1", "2", "3", "4", "5"}.issubset(next_tokens)
+                    or bool(re.search(r"\b\d+\s*[x*×]\s*\d+\b", row_str))
+                )
+                if is_text_subhdr or is_col_num_row:
+                    header_words.extend(cand_row)
 
         table_top_y = max(w["y"] + w["h"] for w in header_words)
 
@@ -655,7 +703,6 @@ class DataExtractor:
                     except Exception:
                         pass
             else:
-                # Dự phòng khi không có cột ĐVT tách biệt: tìm từ ĐVT trong các từ bên phải hoặc cuối tên hàng
                 sorted_right = sorted(anc["right_words"], key=lambda item: item["x"])
                 unit, _ = cls._extract_unit_from_tokens([w["text"] for w in sorted_right])
                 if not unit and item_name:
@@ -693,6 +740,12 @@ class DataExtractor:
                 inferred_qty = round(total / price, 3)
                 if abs(inferred_qty * price - total) <= Decimal("1.00"):
                     qty = inferred_qty
+
+            # F. Chặn dự phòng nếu vẫn lọt hàng đánh số thứ tự cột (tên chỉ là "2" hoặc có công thức "4 x 5")
+            clean_name_check = re.sub(r"[()\[\]\s]", "", item_name)
+            full_row_str = " ".join(w["text"].lower() for w in row_words)
+            if clean_name_check.isdigit() or re.search(r"\b\d+\s*[x*×]\s*\d+\b", full_row_str):
+                continue
 
             if item_name and (price > 0 or total > 0):
                 item_obj = InvoiceItem(

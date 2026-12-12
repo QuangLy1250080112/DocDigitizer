@@ -1,20 +1,29 @@
 """
 core_ocr/adaptive_dictionary.py - Kho từ điển hành vi tự mở rộng (Self-Expanding OCR Dictionary)
-Lưu trữ từ chuẩn, tần suất xuất hiện, lịch sử lỗi nhận diện (aliases) và xuất user-words cho Tesseract.
+Lưu trữ từ chuẩn, tần suất xuất hiện, lịch sử lỗi nhận diện (aliases), hồ sơ doanh nghiệp theo MST
+và xuất user-words cho Tesseract.
 """
 import json
 import os
 import re
-import shutil
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 from rapidfuzz import process, fuzz
 import config
 
 
 class AdaptiveOCRDictionary:
-    """Bộ từ điển tự học giúp sửa lỗi nhận diện Tên hàng hóa và Đơn vị tính (ĐVT)."""
+    """Bộ từ điển tự học đa cột giúp sửa lỗi nhận diện thông tin hóa đơn."""
 
     _instance = None
+
+    ALL_TEXT_CATEGORIES: List[str] = [
+        "dvt",
+        "ten_hang_hoa",
+        "seller_name",
+        "seller_address",
+        "buyer_name",
+        "invoice_symbol",
+    ]
 
     def __init__(self):
         # Lưu file JSON gốc trong thư mục storage của dự án
@@ -27,7 +36,7 @@ class AdaptiveOCRDictionary:
         os.makedirs(self.safe_temp_dir, exist_ok=True)
         self.user_words_path = os.path.join(self.safe_temp_dir, "custom_user_words.txt")
 
-        self.data: Dict[str, Dict[str, dict]] = self._load_db()
+        self.data: Dict[str, Any] = self._load_db()
         self.export_tesseract_user_words()
 
     @classmethod
@@ -37,11 +46,15 @@ class AdaptiveOCRDictionary:
             cls._instance = cls()
         return cls._instance
 
-    def _load_db(self) -> Dict[str, Dict[str, dict]]:
+    def _load_db(self) -> Dict[str, Any]:
         if os.path.exists(self.db_path):
             try:
                 with open(self.db_path, "r", encoding="utf-8") as f:
-                    return json.load(f)
+                    db = json.load(f)
+                    for cat in self.ALL_TEXT_CATEGORIES:
+                        db.setdefault(cat, {})
+                    db.setdefault("tax_profiles", {})
+                    return db
             except Exception:
                 pass
 
@@ -84,7 +97,12 @@ class AdaptiveOCRDictionary:
                 "License": {"freq": 5, "aliases": ["license", "Licese"]},
                 "User": {"freq": 5, "aliases": ["user", "Users"]},
             },
-            "ten_hang_hoa": {}
+            "ten_hang_hoa": {},
+            "seller_name": {},
+            "seller_address": {},
+            "buyer_name": {},
+            "invoice_symbol": {},
+            "tax_profiles": {},
         }
 
     def save_db(self):
@@ -93,12 +111,12 @@ class AdaptiveOCRDictionary:
         self.export_tesseract_user_words()
 
     def export_tesseract_user_words(self):
-        """Xuất toàn bộ từ vựng chuẩn ra tệp ASCII path để Tesseract ưu tiên giải mã."""
+        """Xuất toàn bộ từ vựng chuẩn của tất cả các cột văn bản ra tệp ASCII để Tesseract ưu tiên giải mã."""
         words = set()
-        for category in ["dvt", "ten_hang_hoa"]:
+        for category in self.ALL_TEXT_CATEGORIES:
             for canonical_text in self.data.get(category, {}):
                 for token in canonical_text.split():
-                    clean_token = re.sub(r"[^\wÀ-ỹ]", "", token)
+                    clean_token = re.sub(r"[^\wÀ-ỹ0-9-]", "", token)
                     if len(clean_token) >= 2:
                         words.add(clean_token)
         with open(self.user_words_path, "w", encoding="utf-8") as f:
@@ -167,3 +185,34 @@ class AdaptiveOCRDictionary:
                 aliases.append(raw_clean)
 
         self.save_db()
+
+    def learn_tax_profile(
+        self,
+        tax_code: str,
+        name: str,
+        address: str = "",
+        vat_rate: Optional[float] = None
+    ):
+        """Tự học hồ sơ doanh nghiệp gắn với Mã số thuế (bên bán hoặc bên mua)."""
+        mst = (tax_code or "").strip()
+        if not mst:
+            return
+
+        profiles = self.data.setdefault("tax_profiles", {})
+        profile = profiles.get(mst, {})
+        if name and name.strip():
+            profile["name"] = name.strip()
+        if address and address.strip():
+            profile["address"] = address.strip()
+        if vat_rate is not None and vat_rate > 0:
+            profile["default_vat_rate"] = vat_rate
+
+        profiles[mst] = profile
+        self.save_db()
+
+    def lookup_by_tax_code(self, tax_code: str) -> Optional[dict]:
+        """Tra cứu nhanh Tên, Địa chỉ, Thuế suất chuẩn từ MST đã học."""
+        mst = (tax_code or "").strip()
+        if not mst:
+            return None
+        return self.data.get("tax_profiles", {}).get(mst)

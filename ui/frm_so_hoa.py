@@ -166,6 +166,7 @@ class FrmSoHoaTaiLieu(QWidget):
         self.page_items: List[QGraphicsPixmapItem] = []
         self.page_rects: List[QRectF] = []
         self.rotation_angle: int = 0
+        self.raw_ocr_headers: Dict[str, str] = {}
         self._is_updating_table = False
 
         self.init_ui()
@@ -524,6 +525,7 @@ class FrmSoHoaTaiLieu(QWidget):
             self.btnRunOCR.setEnabled(True)
             self.processed_page_pixmaps.clear()
             self.processed_pixmap = None
+            self.raw_ocr_headers = {}
 
             # Nạp tất cả các trang của tài liệu
             self.page_images = ImagePreprocessor.load_document(file_path)
@@ -662,7 +664,6 @@ class FrmSoHoaTaiLieu(QWidget):
                 )
 
             self.progressBarOCR.setValue(100)
-            # Bỏ chữ góc xoay xx độ đi (bên cạnh chữ "tiền xử lí hoàn tất")
             self.progressBarOCR.setFormat("Tiền xử lý hoàn tất!")
 
             # Ghi nhận "Đã tiền xử lý ảnh" và giữ lock nút xám không cho tương tác
@@ -719,8 +720,11 @@ class FrmSoHoaTaiLieu(QWidget):
             self.rdoProcessed.setChecked(True)
             self.render_document_scene(fit_view=False)
 
-        # Điền thông tin header vào biểu mẫu
+        # Lưu vết chuỗi OCR thô phần Header để phục vụ tự học khi lưu
         headers = result["headers"]
+        self.raw_ocr_headers = headers.get("_raw_headers", {})
+
+        # Điền thông tin header vào biểu mẫu
         self.txtSellerTaxCode.setText(headers.get("seller_tax_code", ""))
         self.txtSellerName.setText(headers.get("seller_name", ""))
         self.txtSellerAddress.setText(headers.get("seller_address", ""))
@@ -1024,9 +1028,28 @@ class FrmSoHoaTaiLieu(QWidget):
 
             new_id = DocumentManagerService.save_verified_invoice(self.current_doc_id, invoice, items)
 
-            # Tự động làm giàu Từ điển hành vi sau khi hóa đơn được kiểm duyệt (VERIFIED)
+            # Tự động làm giàu Từ điển hành vi đa cột sau khi hóa đơn được kiểm duyệt (VERIFIED)
             try:
                 ocr_dict = AdaptiveOCRDictionary.get_instance()
+                raw_h = getattr(self, "raw_ocr_headers", {})
+
+                # 1. Học các trường Header văn bản & ký hiệu
+                header_learning_map = [
+                    ("seller_name", raw_h.get("seller_name", ""), seller_name),
+                    ("seller_address", raw_h.get("seller_address", ""), seller_addr),
+                    ("buyer_name", raw_h.get("buyer_name", ""), buyer_name),
+                    ("invoice_symbol", raw_h.get("invoice_symbol", ""), inv_sym),
+                ]
+                for cat, raw_val, ver_val in header_learning_map:
+                    if ver_val:
+                        ocr_dict.learn_from_verification(raw_val, ver_val, category=cat)
+
+                # 2. Học hồ sơ doanh nghiệp gắn với Mã số thuế bên bán & bên mua
+                ocr_dict.learn_tax_profile(seller_mst, seller_name, seller_addr, float(vat_rate))
+                if buyer_mst and buyer_name:
+                    ocr_dict.learn_tax_profile(buyer_mst, buyer_name)
+
+                # 3. Học danh mục Tên hàng hóa và Đơn vị tính
                 for r in range(self.tblInvoiceItems.rowCount()):
                     cell_name = self.tblInvoiceItems.item(r, 1)
                     cell_unit = self.tblInvoiceItems.item(r, 2)

@@ -1,6 +1,7 @@
 """
 core_ocr/image_preprocessor.py - Tầng xử lý ảnh số (Computer Vision)
-Thực hiện chuyển ảnh xám, khử nhiễu, nhị phân hóa Otsu và căn chỉnh góc nghiêng (Deskew).
+Thực hiện chuyển ảnh xám, khử nhiễu bảo toàn nét chữ số, nhị phân hóa Otsu,
+tự động đảo màu dải tiêu đề nền tối chữ trắng, căn chỉnh góc nghiêng (Deskew) và xóa khung bảng.
 """
 import os
 import time
@@ -68,14 +69,50 @@ class ImagePreprocessor:
 
     @staticmethod
     def denoise(gray_image: np.ndarray) -> np.ndarray:
-        """Khử nhiễu muối tiêu bằng bộ lọc trung vị (Median Filter k=3) giữ nét viền chữ."""
-        return cv2.medianBlur(gray_image, 3)
+        """
+        Khử nhiễu thông minh:
+        - Nếu ảnh sạch (độ lệch chuẩn nhiễu thấp như PDF điện tử): dùng GaussianBlur nhẹ (3x3)
+          để bảo toàn nét mảnh của chữ số (tránh làm dính số '1' thành '4').
+        - Nếu ảnh scan/chụp có nhiễu hạt cao: áp dụng Median Filter (k=3) khử nhiễu muối tiêu.
+        """
+        laplacian_var = cv2.Laplacian(gray_image, cv2.CV_64F).var()
+        if laplacian_var > 2500:
+            return cv2.medianBlur(gray_image, 3)
+        return cv2.GaussianBlur(gray_image, (3, 3), 0)
 
     @staticmethod
     def binarize_otsu(gray_image: np.ndarray) -> np.ndarray:
         """Nhị phân hóa tự động bằng thuật toán Otsu tách chữ đen trên nền trắng."""
         _, binary = cv2.threshold(gray_image, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
         return binary
+
+    @staticmethod
+    def invert_dark_banners(binary_image: np.ndarray) -> np.ndarray:
+        """
+        Mở rộng nhận diện các dải/ô tiêu đề nền màu sẫm chữ trắng (thường gặp trên hóa đơn điện tử hiện đại).
+        Sau bước Otsu, vùng này bị biến thành dải đen đặc che mất chữ; hàm sẽ phát hiện và đảo màu cục bộ
+        về nền trắng chữ đen để Tesseract đọc chính xác tiêu đề bảng.
+        """
+        result = binary_image.copy()
+        inv = cv2.bitwise_not(binary_image)  # Vùng nền đen trở thành trắng (255)
+        h_img, w_img = binary_image.shape[:2]
+
+        # Đóng kín các nét chữ trắng nằm bên trong dải nền đen để khoanh vùng nguyên khối banner
+        kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (25, 5))
+        closed = cv2.morphologyEx(inv, cv2.MORPH_CLOSE, kernel)
+        contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+
+        for cnt in contours:
+            x, y, w, h = cv2.boundingRect(cnt)
+            # Chỉ xử lý các dải ngang có bề rộng đáng kể (>= 25% chiều ngang trang) và chiều cao hợp lý
+            if w > w_img * 0.25 and 25 <= h <= 160:
+                roi_inv = inv[y:y + h, x:x + w]
+                fill_ratio = cv2.countNonZero(roi_inv) / float(w * h)
+                # Nếu mật độ điểm đen chiếm > 55% diện tích khối -> đích thị là dải nền tối chữ trắng
+                if fill_ratio > 0.55:
+                    result[y:y + h, x:x + w] = cv2.bitwise_not(result[y:y + h, x:x + w])
+
+        return result
 
     @staticmethod
     def deskew(binary_image: np.ndarray, original_image: Optional[np.ndarray] = None) -> Tuple[np.ndarray, float]:
@@ -88,11 +125,9 @@ class ImagePreprocessor:
         coords = np.column_stack(np.where(inv > 0))
 
         if len(coords) < 50:
-            # Quá ít điểm ảnh để xác định góc nghiêng
             target = original_image if original_image is not None else binary_image
             return target, 0.0
 
-        # Xác định hình chữ nhật bao quanh tối thiểu
         rect = cv2.minAreaRect(coords)
         angle = rect[-1]
 
@@ -114,7 +149,6 @@ class ImagePreprocessor:
         center = (w // 2, h // 2)
 
         rot_mat = cv2.getRotationMatrix2D(center, angle, 1.0)
-        # Giữ nguyên kích thước và lấp nền trắng
         border_val = (255, 255, 255) if len(target.shape) == 3 else 255
         rotated = cv2.warpAffine(
             target, rot_mat, (w, h),
@@ -127,9 +161,9 @@ class ImagePreprocessor:
     @classmethod
     def run_pipeline(cls, file_path: str, page_index: int = 0) -> Tuple[str, np.ndarray, float]:
         """
-        Thực thi toàn bộ 4 bước tiền xử lý ảnh:
-        Grayscale -> Denoise -> Otsu -> Deskew.
-        Lưu ảnh kết quả vào storage/processed/ và trả về (processed_path, binary_deskewed, angle).
+        Thực thi đường ống tiền xử lý ảnh hoàn chỉnh:
+        Grayscale -> Denoise -> Otsu -> Invert Dark Banners -> Deskew -> Remove Table Lines.
+        Lưu ảnh kết quả vào storage/processed/ và trả về (processed_path, clean_binary, angle).
         """
         images = cls.load_document(file_path)
         if page_index < 0 or page_index >= len(images):
@@ -139,7 +173,8 @@ class ImagePreprocessor:
         gray = cls.to_grayscale(img)
         denoised = cls.denoise(gray)
         binary = cls.binarize_otsu(denoised)
-        deskewed_binary, angle = cls.deskew(binary)
+        fixed_banner = cls.invert_dark_banners(binary)
+        deskewed_binary, angle = cls.deskew(fixed_banner)
         clean_binary = cls.remove_table_lines(deskewed_binary)
 
         # Lưu ảnh đã tiền xử lý vào storage/processed/
@@ -173,7 +208,6 @@ class ImagePreprocessor:
         Xóa các đường kẻ khung bảng ngang/dọc bằng phép toán hình thái học (Morphology)
         để Tesseract không nhận nhầm ô kẻ bảng thành khối đồ họa.
         """
-        # Đảo màu: chữ và đường kẻ thành màu trắng (255) trên nền đen (0)
         inv = cv2.bitwise_not(binary_image)
         h, w = inv.shape[:2]
 
@@ -199,7 +233,7 @@ class ImagePreprocessor:
     def preprocess_roi(image_crop: np.ndarray) -> np.ndarray:
         """
         Tiền xử lý chuyên biệt cho vùng cắt nhỏ (ROI) của cột Tên hàng hóa và ĐVT:
-        - Giữ nguyên độ sắc nét dấu tiếng Việt (không làm nhòe bằng bilateralFilter trên ảnh nhị phân).
+        - Giữ nguyên độ sắc nét dấu tiếng Việt.
         - Phóng to 2.0x bằng nội suy Lanczos4 và bọc viền trắng 20px để Tesseract LSTM đọc chuẩn xác.
         """
         if image_crop is None or image_crop.size == 0:

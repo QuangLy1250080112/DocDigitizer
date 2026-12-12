@@ -1,16 +1,17 @@
 {
   "dvt": {
     "Bộ": {
-      "freq": 23,
+      "freq": 41,
       "aliases": [
         "Bo",
         "Bô",
         "Bọ",
-        "nó"
+        "nó",
+        "B"
       ]
     },
     "Chiếc": {
-      "freq": 22,
+      "freq": 26,
       "aliases": [
         "Chiec",
         "Chiêc",
@@ -18,7 +19,7 @@
       ]
     },
     "Cái": {
-      "freq": 11,
+      "freq": 18,
       "aliases": [
         "Cai",
         "Cài",
@@ -27,7 +28,7 @@
       ]
     },
     "Gói": {
-      "freq": 21,
+      "freq": 26,
       "aliases": [
         "Goi",
         "Gỏi",
@@ -35,7 +36,7 @@
       ]
     },
     "Hộp": {
-      "freq": 12,
+      "freq": 15,
       "aliases": [
         "Hop",
         "Hôp",
@@ -43,7 +44,7 @@
       ]
     },
     "Thùng": {
-      "freq": 15,
+      "freq": 26,
       "aliases": [
         "Thung",
         "Thùnq",
@@ -51,7 +52,7 @@
       ]
     },
     "Kg": {
-      "freq": 10,
+      "freq": 13,
       "aliases": [
         "kg",
         "KG",
@@ -74,7 +75,7 @@
       ]
     },
     "Mét": {
-      "freq": 6,
+      "freq": 8,
       "aliases": [
         "Met",
         "Mết"
@@ -109,7 +110,7 @@
       ]
     },
     "Chai": {
-      "freq": 8,
+      "freq": 12,
       "aliases": [
         "chai",
         "Chải"
@@ -199,10 +200,11 @@
       ]
     },
     "Lần": {
-      "freq": 5,
+      "freq": 12,
       "aliases": [
         "Lan",
-        "Lân"
+        "Lân",
+        "Chai"
       ]
     },
     "Tháng": {
@@ -253,23 +255,32 @@
         "user",
         "Users"
       ]
+    },
+    "Can": {
+      "freq": 3,
+      "aliases": []
+    },
+    "Chuyến": {
+      "freq": 2,
+      "aliases": []
     }
   },
   "ten_hang_hoa": {
     "Phần mềm quản lý tài liệu doanh nghiệp": {
-      "freq": 9,
+      "freq": 11,
       "aliases": [
         "Pha an mem ^ > ly VIALIEU tai lié quan doanh nghiệp"
       ]
     },
     "Máy quét tài liệu tốc độ cao Canon DR-C240": {
-      "freq": 8,
+      "freq": 10,
       "aliases": []
     },
     "Dịch vụ cài đặt và đào tạo vận hành hệ thống": {
-      "freq": 8,
+      "freq": 10,
       "aliases": [
-        "Dịch CHVỤ vụ cài Cái đặt dạt và võ đào dáO t ẠO vận hành hệ thông"
+        "Dịch CHVỤ vụ cài Cái đặt dạt và võ đào dáO t ẠO vận hành hệ thông",
+        "3 Dịch vụ cài đặt và đào tạo vận hành hệ thống"
       ]
     },
     "May chủ lưu trữ dữ liệu Dell PowerEdge R550": {
@@ -295,21 +306,301 @@
       "aliases": []
     },
     "Giấy in văn phòng khổ A4 Double A định lượng 80gsm (500 tờ/ram)": {
-      "freq": 2,
+      "freq": 5,
       "aliases": []
     },
     "Hộp mực máy in laser đen trắng HP 85A chính hãng": {
-      "freq": 2,
+      "freq": 5,
       "aliases": [
         "Hộp mực máy in laser den trăng LP BSA chính hãng",
         "Hộp mực máy in laser den trăng LP 85A chính hãng"
       ]
     },
     "Máy hủy tài liệu văn phòng Silicon PS-812C công suất lớn": {
-      "freq": 1,
+      "freq": 4,
       "aliases": [
         "Máy hủy tài liệu văn phòng Silicon PS-812C công suất lớn suat GTGT: 8%"
       ]
+    },
+    "Thuê bao dịch vụ lưu trữ đám mây Cloude Server Pro (16 vCPU, 32 GB RAM) - 12 tháng": {
+      "freq": 2,
+      "aliases": [
+        "Thuê bao dịch vụ lưu trữ đám mây Cloud Server Pro (16 vCPU, 32GB RAM) 12 tháng"
+      ]
+    },
+    "Thiết bị định tuyến cân bằng tải DrayTek Vigor2927 Dual-WAN": {
+      "freq": 2,
+      "aliases": []
+    },
+    "Cáp mạng chống nhiễu Cat6A CommScope cuộn tiêu chuẩn 305 mét": {
+      "freq": 2,
+      "aliases": []
+    },
+    "Dịch vụ cấu hình bảo mật tường lửa và chuyển giao hệ thống": {
+      "freq": 2,
+      "aliases": [
+        "Dịch vụ cấu hình bảo mật tường và : chuyên Re giao hệ a thông"
+      ]
+    },
+    "Máy điều hòa không khí treo tường Daikin Inverter 2.0 HP FTKB50WAVMV": {
+      "freq": 1,
+      "aliases": [
+        "Máy điều hòa không khí treo tường Daikin Inverter 2.0 HP FTKBSOWAVMV"
+      ]
+    },
+    "Ống đồng bảo ôn dẫn gas tiêu chuẩn Thái Lan dày 0.71mm": {
+      "freq": 2,
+      "aliases": [
+        "Ong đồng bảo ôn dan gas tiêu chuân Thái Lan dày 0.71mm"
+      ]
+    },
+    "Chi phí nhân công lắp đặt hệ thống và vật tư phụ hoàn thiện": {
+      "freq": 1,
+      "aliases": [
+        "Chi phí nhân công lắp đặt hệ thông va vật tư phụ hoàn thiện"
+      ]
+    },
+    "Gạo ST25 đặc sản Sóc Trăng đóng túi hút chân không tiêu chuẩn xuất khẩu (Quy cách 5kg/túi)": {
+      "freq": 3,
+      "aliases": [
+        "Gao ST25 đặc san Sóc Trăng đóng tui chân không tiêu chuẩn xuất khâu (Quy 5kg/túi)"
+      ]
+    },
+    "Hạt điều rang muối Bình Phước loại A nguyên hạt đóng hộp thiếc 500g": {
+      "freq": 2,
+      "aliases": [
+        "Hạt điều rang muối Bình Phước loại nguyên . hat đóng ; hộp og thiệc 500g"
+      ]
+    },
+    "Dầu thực vật nguyên chất cao cấp chuyên dùng cho bếp công nghiệp can 20 lít": {
+      "freq": 2,
+      "aliases": [
+        "Dầu thực vật nguyên chất cao cấp dùng cho bêp \"- công nghiệp can 20 lít"
+      ]
+    },
+    "Cước vận chuyển đường bộ container 40HC từ Cảng Cát Lái đi KCN Amata": {
+      "freq": 2,
+      "aliases": [
+        "CÔNG Mã Địa Hình STT l",
+        "CÔNG Mã Địa Hình STT"
+      ]
+    },
+    "Dịch vụ khai báo hải quan điện tử và thông quan hàng nhập khẩu": {
+      "freq": 3,
+      "aliases": [
+        "2"
+      ]
+    },
+    "Phí nâng hạ container và lưu bãi tại cảng": {
+      "freq": 3,
+      "aliases": [
+        "3"
+      ]
+    },
+    "Máy do huyết áp điện tử bắp tay Omron HEM-7156": {
+      "freq": 2,
+      "aliases": [
+        "Máy đo huyết áp điện tử bap tay HEM-7156"
+      ]
+    },
+    "Máy theo dõi bệnh nhân 5 thông số Philips Efficia CM10": {
+      "freq": 2,
+      "aliases": [
+        "Máy theo doi bệnh nhân 5 thông sô Philips Efficia CM10",
+        "Máy theo dõi bệnh nhân 5 thông số Efficia CM10"
+      ]
+    },
+    "Bộ dụng cụ tiểu phẫu inox không gỉ tiêu chuẩn": {
+      "freq": 2,
+      "aliases": [
+        "Bộ dung cu tiéu phẫu inox không gi tiêu chuân l",
+        "Bộ dụng cụ tiêu phau inox không gi chuân"
+      ]
+    }
+  },
+  "seller_name": {
+    "CÔNG TY TNHH THƯƠNG MẠI VĂN PHÒNG PHẨM ÁNH DUƠNG": {
+      "freq": 2,
+      "aliases": [
+        "CÔNG TY TNHH THƯƠNG MẠI VĂN"
+      ]
+    },
+    "CÔNG TY CỔ PHẦN DỊCH VỤ DỮ LIỆU VÀ MẠNG VIỄN THÔNG SAO VIỆT": {
+      "freq": 2,
+      "aliases": [
+        "CÔNG TY CÓ PHÀN DỊCH VỤ DỮ LIỆU VÀ MẠNG"
+      ]
+    },
+    "CÔNG TY TNHH KỸ THUẬT CƠ ĐIỆN LẠNH ĐẠI PHÁT": {
+      "freq": 1,
+      "aliases": [
+        "CÔNG TY TNHH KỸ THUẬT CƠ ĐIỆN"
+      ]
+    },
+    "CÔNG TY TNHH XUẤT NHẬP KHẨU NÔNG SẢN SẠCH VIỆT PHÚ": {
+      "freq": 1,
+      "aliases": [
+        "CÔNG TY TNHH XUẤT NHẬP KHẨU NÔNG SẢN SẠCH"
+      ]
+    },
+    "CÔNG TY CỔ PHÂN VẬN TẢI VÀ GIAO NHẬN HÀNG HẢI ĐÔNG DƯƠNG": {
+      "freq": 2,
+      "aliases": [
+        "CÔNG TY CỎ PHẢN VẬN TẢI VÀ GIAO NHẬN"
+      ]
+    },
+    "CÔNG TY TNHH THIẾT BỊ Y TẾ TÂM ĐỨC": {
+      "freq": 1,
+      "aliases": [
+        "CÔNG TY TNHH THIẾT BỊ Y TE TÂM ĐỨC Mẫu sé: 1"
+      ]
+    }
+  },
+  "seller_address": {
+    "Số 84A Nguyễn Thị Minh Khai, Phường 6, Quận 3, TP. Hồ Chí Minh": {
+      "freq": 1,
+      "aliases": []
+    },
+    "Tầng 6, Tòa nhà Detech Tower, Số 8 Tôn Thất Thuyết, Quận Nam Từ Liêm, TP. Hà Nội": {
+      "freq": 1,
+      "aliases": []
+    },
+    "Số 412 Phan Văn Trị, Phường 7, Quận Gò Vấp, TP. Hồ Chí Minh": {
+      "freq": 1,
+      "aliases": []
+    },
+    "Lô B08, Đường số 4, Khu công nghiệp Sóng Thần 2, TP. Dĩ An, Tỉnh Bình Dương": {
+      "freq": 1,
+      "aliases": [
+        "Lô B08, Đường số 4, Khu công nghiệp Sóng Than 2, TP. Dĩ An, Tinh Bình Dương"
+      ]
+    },
+    "Số 72 Nguyễn Tất Thành, Phường 13, Quận 4, TP. Hồ Chí Minh": {
+      "freq": 2,
+      "aliases": [
+        "Số 72 Nguyễn Tat Thanh, Phường 13, Quận 4, TP. Hồ Chí Minh"
+      ]
+    },
+    "Số 128 Thành Thái, Phường 14, Quận 10, TP. Hồ Chí Minh": {
+      "freq": 1,
+      "aliases": [
+        "Số 128 Thanh Thái, Phường 14, Quận 10, TP. Hồ Chí Minh Số: 00003482"
+      ]
+    }
+  },
+  "buyer_name": {
+    "CÔNG TY CỔ PHẦN ĐẦU TƯ VÀ PHÁT TRIÊN HẠ TẦNG ĐÔNG NAM": {
+      "freq": 1,
+      "aliases": [
+        "CÔNG TY CO PHAN DAU TƯ VÀ PHÁT TRIÊN HA TANG ĐÔNG NAM"
+      ]
+    },
+    "CONG TY TNHH LOGISTICS VÀ CHUỖI CUNG ỨNG TOÀN CẦU": {
+      "freq": 1,
+      "aliases": [
+        "CONG TY TNHH LOGISTICS VÀ CHUÕI CUNG UNG TOÀN CÀU"
+      ]
+    },
+    "CÔNG TY CỔ PHẦN SẢN XUẤT BAO BI VÀ IN ẤN PHƯƠNG NAM": {
+      "freq": 1,
+      "aliases": [
+        "CONG TY CO PHAN SAN XUẤT BAO BI VÀ IN ÁN PHƯƠNG NAM"
+      ]
+    },
+    "CÔNG TY CỔ PHẦN CHUỖI NHÀ HÀNG ẨM THỰC BẾP VIỆTVIỆT": {
+      "freq": 1,
+      "aliases": []
+    },
+    "CÔNG TY TNHH SẢN XUẤT LINH KIỆN ĐIỆN TỬ THÀNH CÔNG": {
+      "freq": 2,
+      "aliases": [
+        "CÔNG TY TNHH SẢN XUẤT LINH KIỆN ĐIỆN TỦ THÀNH CÔNG",
+        "CÔNG TY TNHH SẢN XUÁT LINH KIỆN ĐIỆN TỬ THÀNH CÔNG"
+      ]
+    },
+    "CÔNG TY CỔ PHẦN BỆNH VIỆN ĐA KHOA QUỐC TẾ HOÀN MỸ": {
+      "freq": 1,
+      "aliases": [
+        "CÔNG TY CO PHAN BỆNH VIEN DA KHOA QUOC TE HOÀN MY"
+      ]
+    }
+  },
+  "invoice_symbol": {
+    "1C26TAD": {
+      "freq": 7,
+      "aliases": [
+        "IC26TAD"
+      ]
+    },
+    "1C26TSV": {
+      "freq": 3,
+      "aliases": []
+    },
+    "1C26TDP": {
+      "freq": 1,
+      "aliases": []
+    },
+    "1C26TVP": {
+      "freq": 2,
+      "aliases": []
+    },
+    "1C26TDD": {
+      "freq": 3,
+      "aliases": []
+    },
+    "1C26TTD": {
+      "freq": 2,
+      "aliases": []
+    }
+  },
+  "tax_profiles": {
+    "0315428971": {
+      "name": "CÔNG TY TNHH THƯƠNG MẠI VĂN PHÒNG PHẨM ÁNH DUƠNG",
+      "address": "Số 84A Nguyễn Thị Minh Khai, Phường 6, Quận 3, TP. Hồ Chí Minh",
+      "default_vat_rate": 8.0
+    },
+    "0317894512-001": {
+      "name": "CÔNG TY CỔ PHẦN ĐẦU TƯ VÀ PHÁT TRIÊN HẠ TẦNG ĐÔNG NAM"
+    },
+    "0107458932": {
+      "name": "CÔNG TY CỔ PHẦN DỊCH VỤ DỮ LIỆU VÀ MẠNG VIỄN THÔNG SAO VIỆT",
+      "address": "Tầng 6, Tòa nhà Detech Tower, Số 8 Tôn Thất Thuyết, Quận Nam Từ Liêm, TP. Hà Nội",
+      "default_vat_rate": 10.0
+    },
+    "0316204895": {
+      "name": "CONG TY TNHH LOGISTICS VÀ CHUỖI CUNG ỨNG TOÀN CẦU"
+    },
+    "0314908721": {
+      "name": "CÔNG TY TNHH KỸ THUẬT CƠ ĐIỆN LẠNH ĐẠI PHÁT",
+      "address": "Số 412 Phan Văn Trị, Phường 7, Quận Gò Vấp, TP. Hồ Chí Minh",
+      "default_vat_rate": 10.0
+    },
+    "3702849105": {
+      "name": "CÔNG TY CỔ PHẦN SẢN XUẤT BAO BI VÀ IN ẤN PHƯƠNG NAM"
+    },
+    "3702945183": {
+      "name": "CÔNG TY TNHH XUẤT NHẬP KHẨU NÔNG SẢN SẠCH VIỆT PHÚ",
+      "address": "Lô B08, Đường số 4, Khu công nghiệp Sóng Thần 2, TP. Dĩ An, Tỉnh Bình Dương",
+      "default_vat_rate": 8.0
+    },
+    "0316398214-001": {
+      "name": "CÔNG TY CỔ PHẦN CHUỖI NHÀ HÀNG ẨM THỰC BẾP VIỆTVIỆT"
+    },
+    "0313849201": {
+      "name": "CÔNG TY CỔ PHÂN VẬN TẢI VÀ GIAO NHẬN HÀNG HẢI ĐÔNG DƯƠNG",
+      "address": "Số 72 Nguyễn Tất Thành, Phường 13, Quận 4, TP. Hồ Chí Minh",
+      "default_vat_rate": 8.0
+    },
+    "3603492815": {
+      "name": "CÔNG TY TNHH SẢN XUẤT LINH KIỆN ĐIỆN TỬ THÀNH CÔNG"
+    },
+    "0315928410": {
+      "name": "CÔNG TY TNHH THIẾT BỊ Y TẾ TÂM ĐỨC",
+      "address": "Số 128 Thành Thái, Phường 14, Quận 10, TP. Hồ Chí Minh",
+      "default_vat_rate": 5.0
+    },
+    "0314029851": {
+      "name": "CÔNG TY CỔ PHẦN BỆNH VIỆN ĐA KHOA QUỐC TẾ HOÀN MỸ"
     }
   }
 }
